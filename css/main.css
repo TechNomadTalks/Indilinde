@@ -50,7 +50,7 @@ section{padding:clamp(52px,8vw,104px) clamp(20px,6vw,96px);position:relative}
 
 .overline{font:700 .74rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--clay);margin-bottom:16px;display:flex;align-items:center;gap:12px}
 .overline::before{content:"";width:26px;height:2px;background:var(--clay)}
-h2{font-family:var(--serif);font-weight:540;font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;letter-spacing:-.015em;max-width:24ch}
+h1,h2{font-family:var(--serif);font-weight:540;font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;letter-spacing:-.015em;max-width:24ch}
 h3{font-family:var(--serif);font-weight:560}
 .lead{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.6;max-width:56ch;color:var(--ink);margin-top:20px}
 p{color:var(--ink-soft)}
@@ -419,7 +419,7 @@ footer{background:#20241b;color:rgba(244,239,227,.85);padding:clamp(46px,6vw,72p
 .back-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;width:44px;height:44px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:.35s;font-size:18px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .back-top.show{opacity:1;pointer-events:auto}
 .back-top:hover{background:var(--ink);color:var(--paper)}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .2s ease,transform .2s ease}
 .reveal.in{opacity:1;transform:none}
 
 /* Summary strip */
