@@ -6,27 +6,6 @@
   var mqMob = matchMedia('(max-width: 960px)');
   var STATUS_OK = ['now', 'growing', 'planned'];
 
-  /* Loader */
-  var loader = $('#loader');
-  if (loader && document.body.dataset.page === 'home') {
-    var hideLoader = function () {
-      if (loader.classList.contains('done')) return;
-      loader.classList.add('done');
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          if (loader.parentNode) loader.parentNode.removeChild(loader);
-        });
-      });
-    };
-    if (reduced) {
-      hideLoader();
-    } else {
-      window.addEventListener('load', hideLoader, { once: true });
-    }
-  } else if (loader) {
-    loader.remove();
-  }
-
   /* Nav */
   var nav = $('#nav');
   var onNav = function () { nav.classList.toggle('scrolled', scrollY > 10); };
@@ -75,15 +54,6 @@
         $$('.nav-links a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
       });
     }, { passive: true });
-  }
-
-  /* Reveal */
-  if (reduced) { $$('.reveal').forEach(function (el) { el.classList.add('in'); }); }
-  else {
-    var rIO = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rIO.unobserve(e.target); } });
-    }, { threshold: .1 });
-    $$('.reveal').forEach(function (el) { rIO.observe(el); });
   }
 
   /* 3D tree scroll effect on projects timeline */
